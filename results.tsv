@@ -1,0 +1,10 @@
+experiment_id	timestamp	idea	changed_component	val_mse	test_mse	runtime_seconds	complexity_delta	decision	reason
+exp_001_baseline	2026-05-11T04:00:04Z	Baseline: Ridge regression on lagged portfolio weight only	features=w_lag; model=Ridge(alpha=1.0)	0.00005099	0.00005567	8.66	0	KEEP	Improved by nan% (Δcomplexity=+0)
+exp_002_add_returns	2026-05-11T04:00:12Z	Add asset return and market factor to feature set	features+=ret,market_factor; model=Ridge(alpha=1.0)	0.00005098	0.00005565	2.16	1	DISCARD	Improvement 0.020% < threshold 0.1%
+exp_003_add_sentiment	2026-05-11T04:00:14Z	Add LLM-inspired news sentiment score	features+=sentiment; model=Ridge(alpha=1.0)	0.00003603	0.00003836	1.75	2	KEEP	Improved by 29.339% (Δcomplexity=+2)
+exp_004_add_uncertainty	2026-05-11T04:00:16Z	Add news uncertainty and materiality scores	features+=uncertainty,materiality; model=Ridge(alpha=1.0)	0.00003587	0.00003802	1.78	3	KEEP	Improved by 0.444% (Δcomplexity=+3)
+exp_005_add_interaction	2026-05-11T04:00:18Z	Add sentiment×materiality interaction term	features+=sentiment_x_materiality; model=Ridge(alpha=1.0)	0.00003539	0.00003721	1.74	4	KEEP	Improved by 1.338% (Δcomplexity=+4)
+exp_006_ridge_strong	2026-05-11T04:00:20Z	Increase Ridge regularisation (alpha=10) to reduce overfitting	model=Ridge(alpha=10.0); features unchanged from add_interaction	0.00003539	0.00003721	1.75	0	DISCARD	No improvement (new=0.000035 >= best=0.000035)
+exp_007_random_forest	2026-05-11T04:00:21Z	Switch to RandomForestRegressor for nonlinear feature interactions	model=RandomForestRegressor(n_estimators=50, max_depth=5)	0.00003589	0.00003734	2.82	6	DISCARD	No improvement (new=0.000036 >= best=0.000035)
+exp_008_mlp	2026-05-11T04:00:24Z	Try MLPRegressor (2-layer neural net) as complex nonlinear baseline	model=MLPRegressor(hidden=(64,32)); features=add_interaction set	0.00006999	0.00007839	4.68	8	DISCARD	No improvement (new=0.000070 >= best=0.000035)
+exp_009_simplify	2026-05-11T04:00:29Z	Simplify: remove noisy features, keep w_lag+ret+sentiment only	features=w_lag,ret,sentiment; model=Ridge(alpha=1.0)	0.00003603	0.00003836	2.03	-2	DISCARD	No improvement (new=0.000036 >= best=0.000035)
